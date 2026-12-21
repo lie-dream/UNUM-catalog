@@ -24,6 +24,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: main
+          token: ${{ secrets.CATALOG_BOT_TOKEN || github.token }}
 
       - name: 安装 Node.js 22
         uses: actions/setup-node@v4
