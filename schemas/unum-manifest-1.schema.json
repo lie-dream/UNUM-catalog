@@ -1,0 +1,965 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "UNUM 附加内容的清单 unum.json（清单格式版本 1）",
+  "description": "给写扩展、主题、内容包的人用。它与 UNUM 自己的校验是两份实现，对同一组样本结论相同。它查不了的：入口文件在不在、内容包的 extension 是不是写成了自己、文件夹里有没有不许带的文件；设置项里要拿两个值相比的几条（键名相同、选项的 value 相同、默认值在不在选项里、min 小于 max、默认值在不在范围里、默认值的长度超没超过 maxLength）；扩展动作里 id 重复。它不认识的键 UNUM 会忽略，所以这里也不拦。名字空间 unum 保留给随 UNUM 自带的附加内容，这里一律拒绝。",
+  "type": "object",
+  "required": [
+    "manifest"
+  ],
+  "properties": {
+    "manifest": {
+      "description": "清单格式版本，现在是 1。",
+      "type": "integer",
+      "minimum": 1
+    },
+    "id": {
+      "not": {
+        "type": "string",
+        "pattern": "^unum\\.[a-z0-9](?:[a-z0-9-]{0,22}[a-z0-9])?$"
+      }
+    }
+  },
+  "if": {
+    "properties": {
+      "manifest": {
+        "const": 1
+      }
+    },
+    "required": [
+      "manifest"
+    ]
+  },
+  "then": {
+    "required": [
+      "id",
+      "name",
+      "version",
+      "type"
+    ],
+    "properties": {
+      "id": {
+        "description": "ID，写成「名字空间.名字」，只能用小写字母、数字和连字符。名字空间不超过 39 个字符，名字不超过 24 个字符；名字空间不能是 Windows 保留的设备名，也不能是 unum。",
+        "type": "string",
+        "pattern": "^(?!(?:con|prn|aux|nul|com[1-9]|lpt[1-9]|unum)\\.)[a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?\\.[a-z0-9](?:[a-z0-9-]{0,22}[a-z0-9])?$"
+      },
+      "name": {
+        "description": "显示的名字，一行文字，1 到 40 个字符。",
+        "type": "string",
+        "pattern": "^(?![\\s\\S]*[\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029])[ \\u00a0\\u1680\\u2000-\\u200a\\u202f\\u205f\\u3000]*[^ \\u00a0\\u1680\\u2000-\\u200a\\u202f\\u205f\\u3000](?:[\\s\\S]{0,38}[^ \\u00a0\\u1680\\u2000-\\u200a\\u202f\\u205f\\u3000])?[ \\u00a0\\u1680\\u2000-\\u200a\\u202f\\u205f\\u3000]*$"
+      },
+      "version": {
+        "description": "版本号，语义化版本 2.0.0，例如 1.0.0。",
+        "type": "string",
+        "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$"
+      },
+      "type": {
+        "description": "类型：extension（扩展）、theme（主题）、pack（内容包）。写别的值时 UNUM 照常列出它，但不能启用。",
+        "type": "string"
+      },
+      "platforms": {
+        "description": "支持的平台，例如 [\"windows\", \"android\"]。扩展必须写；主题与内容包不写等于全部。",
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "string"
+        }
+      },
+      "minHost": {
+        "description": "需要的最低 UNUM 版本，例如 0.1.0。",
+        "type": "string",
+        "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$"
+      },
+      "author": {
+        "description": "作者，一行文字，不超过 40 个字符。",
+        "type": "string",
+        "maxLength": 40,
+        "pattern": "^(?![\\s\\S]*[\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029])[\\s\\S]*$"
+      },
+      "description": {
+        "description": "一句话说明，一行文字，不超过 120 个字符。",
+        "type": "string",
+        "maxLength": 120,
+        "pattern": "^(?![\\s\\S]*[\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029])[\\s\\S]*$"
+      },
+      "icon": {
+        "description": "图标在文件夹里的相对路径，用 / 分隔，例如 icon.png。支持 png、jpg、jpeg、webp、svg，不超过 512 KB，不能是会动的图。",
+        "type": "string",
+        "pattern": "^(?![A-Za-z]:)(?!\\.\\.(?:/|$))[^/\\\\]+(?:/(?!\\.\\.(?:/|$))[^/\\\\]+)*$"
+      }
+    },
+    "allOf": [
+      {
+        "if": {
+          "properties": {
+            "type": {
+              "const": "extension"
+            }
+          },
+          "required": [
+            "type"
+          ]
+        },
+        "then": {
+          "required": [
+            "platforms"
+          ],
+          "properties": {
+            "permissions": {
+              "description": "扩展要的权限，每条是「名字」或「名字:对象」，不含空白，不超过 100 个字符，不重复。",
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "maxLength": 100,
+                "pattern": "^[^:\\s\\u0000-\\u001f\\u007f-\\u009f]+(?::[^\\s\\u0000-\\u001f\\u007f-\\u009f]+)?$"
+              }
+            },
+            "entry": {
+              "description": "入口页面在文件夹里的相对路径；不写就是 index.html。",
+              "type": "string",
+              "pattern": "^(?![A-Za-z]:)(?!\\.\\.(?:/|$))[^/\\\\]+(?:/(?!\\.\\.(?:/|$))[^/\\\\]+)*$"
+            },
+            "packName": {
+              "description": "这个扩展给自己的内容包起的专名，1 到 10 个字符。",
+              "type": "string",
+              "pattern": "^(?![\\s\\S]*[\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029])[ \\u00a0\\u1680\\u2000-\\u200a\\u202f\\u205f\\u3000]*[^ \\u00a0\\u1680\\u2000-\\u200a\\u202f\\u205f\\u3000](?:[\\s\\S]{0,8}[^ \\u00a0\\u1680\\u2000-\\u200a\\u202f\\u205f\\u3000])?[ \\u00a0\\u1680\\u2000-\\u200a\\u202f\\u205f\\u3000]*$"
+            },
+            "actions": {
+              "description": "扩展能处理的投放动作，最多 20 项。同一扩展内 id 不能重复。",
+              "type": "array",
+              "maxItems": 20,
+              "items": {
+                "$ref": "#/definitions/action"
+              }
+            },
+            "status": {
+              "description": "这个扩展会显示的状态：progress（进度）、reminder（提醒）。写了哪种才能用哪种；不重复，可以是空的。写别的词时 UNUM 照常列出它，但不能启用。",
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string"
+              }
+            },
+            "settings": {
+              "description": "这个扩展的设置项，由 UNUM 画在设置页里，最多 30 项。键名不能相同。",
+              "type": "array",
+              "maxItems": 30,
+              "items": {
+                "$ref": "#/definitions/setting"
+              }
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "type": {
+              "const": "pack"
+            }
+          },
+          "required": [
+            "type"
+          ]
+        },
+        "then": {
+          "required": [
+            "extension"
+          ],
+          "properties": {
+            "extension": {
+              "description": "所属扩展的 ID，例如 unum.dictionary。不能是内容包自己。",
+              "type": "string",
+              "pattern": "^(?!(?:con|prn|aux|nul|com[1-9]|lpt[1-9])\\.)[a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?\\.[a-z0-9](?:[a-z0-9-]{0,22}[a-z0-9])?$"
+            },
+            "fileTypes": {
+              "description": "内容包声明支持的文件扩展名，1 到 100 个不重复的小写扩展名（不含前导点，仅限字母与数字）。",
+              "$ref": "#/definitions/fileTypes"
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "type": {
+              "const": "theme"
+            }
+          },
+          "required": [
+            "type"
+          ]
+        },
+        "then": {
+          "required": [
+            "modes"
+          ],
+          "properties": {
+            "modes": {
+              "description": "做的是哪种模式：[\"light\", \"dark\"]、[\"light\"] 或 [\"dark\"]。",
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 2,
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "light",
+                  "dark"
+                ]
+              }
+            },
+            "vars": {
+              "description": "给外观变量填的值。all 是两种模式共用的，light 只在浅色下用，dark 只在深色下用；没填的用默认主题的值。",
+              "type": "object",
+              "properties": {
+                "all": {
+                  "$ref": "#/definitions/varBlock"
+                },
+                "light": {
+                  "$ref": "#/definitions/varBlock"
+                },
+                "dark": {
+                  "$ref": "#/definitions/varBlock"
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "definitions": {
+    "fileTypes": {
+      "description": "1 到 100 个不重复的小写扩展名（不含前导点，仅限字母与数字）。",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]{1,16}$"
+      }
+    },
+    "action": {
+      "description": "一条投放动作声明。",
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "accepts"
+      ],
+      "properties": {
+        "id": {
+          "description": "动作 ID，1 到 32 个小写字母、数字或连字符，不能以连字符开头或结尾，同一扩展内唯一。",
+          "type": "string",
+          "pattern": "^[a-z0-9](?:[a-z0-9-]{0,30}[a-z0-9])?$"
+        },
+        "name": {
+          "description": "动作名，一行文字，1 到 24 个字符。",
+          "type": "string",
+          "pattern": "^(?![\\s\\S]*[\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029])[ \\u00a0\\u1680\\u2000-\\u200a\\u202f\\u205f\\u3000]*[^ \\u00a0\\u1680\\u2000-\\u200a\\u202f\\u205f\\u3000](?:[\\s\\S]{0,22}[^ \\u00a0\\u1680\\u2000-\\u200a\\u202f\\u205f\\u3000])?[ \\u00a0\\u1680\\u2000-\\u200a\\u202f\\u205f\\u3000]*$"
+        },
+        "accepts": {
+          "description": "接收的内容大类：text（文字）、files（文件）。写别的合法词时 UNUM 照常列出该扩展，但不能启用。",
+          "type": "string",
+          "maxLength": 32,
+          "pattern": "^[^\\s\\u0000-\\u001f\\u007f-\\u009f\\ufeff\\u2028\\u2029]{1,32}$"
+        },
+        "platforms": {
+          "description": "该动作支持的平台；不写时继承扩展的 platforms。",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^(?![\\s\\S]*[\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029])[\\s\\S]*\\S[\\s\\S]*$"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "accepts": {
+                "const": "text"
+              }
+            },
+            "required": [
+              "accepts"
+            ]
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "fileTypes"
+                  ]
+                },
+                {
+                  "required": [
+                    "packFileTypes"
+                  ]
+                },
+                {
+                  "required": [
+                    "multiple"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "accepts": {
+                "const": "files"
+              }
+            },
+            "required": [
+              "accepts"
+            ]
+          },
+          "then": {
+            "properties": {
+              "fileTypes": {
+                "$ref": "#/definitions/fileTypes"
+              },
+              "packFileTypes": {
+                "description": "是否并入生效内容包声明的 fileTypes；不写为 false。",
+                "type": "boolean"
+              },
+              "multiple": {
+                "description": "是否接受多个文件；不写为 true。",
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "setting": {
+      "description": "一个设置项。",
+      "type": "object",
+      "required": [
+        "key",
+        "type",
+        "label"
+      ],
+      "properties": {
+        "key": {
+          "description": "键名，扩展凭它取值：以小写字母开头，只能用字母和数字，1 到 32 个字符，例如 saveDir。",
+          "type": "string",
+          "pattern": "^[a-z][A-Za-z0-9]{0,31}$"
+        },
+        "type": {
+          "description": "类型：toggle（开关）、choice（几选一）、number（数字）、text（一行文字）、folder（文件夹位置）。写别的词时 UNUM 照常列出这个扩展，但不能启用。",
+          "type": "string"
+        },
+        "label": {
+          "description": "标题，一行文字，1 到 40 个字符。",
+          "type": "string",
+          "pattern": "^(?![\\s\\S]*[\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029])[ \\u00a0\\u1680\\u2000-\\u200a\\u202f\\u205f\\u3000]*[^ \\u00a0\\u1680\\u2000-\\u200a\\u202f\\u205f\\u3000](?:[\\s\\S]{0,38}[^ \\u00a0\\u1680\\u2000-\\u200a\\u202f\\u205f\\u3000])?[ \\u00a0\\u1680\\u2000-\\u200a\\u202f\\u205f\\u3000]*$"
+        },
+        "description": {
+          "description": "标题下面的一句说明，一行文字，不超过 120 个字符。",
+          "type": "string",
+          "maxLength": 120,
+          "pattern": "^(?![\\s\\S]*[\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029])[\\s\\S]*$"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "toggle"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "default": {
+                "description": "默认值；不写是 false。",
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "choice"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "required": [
+              "options"
+            ],
+            "properties": {
+              "options": {
+                "description": "2 到 12 个选项，value 不能相同。",
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 12,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "value",
+                    "label"
+                  ],
+                  "properties": {
+                    "value": {
+                      "description": "选中这一项时扩展拿到的值，一行文字，1 到 40 个字符。",
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 40,
+                      "pattern": "^(?![\\s\\S]*[\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029])[\\s\\S]*$"
+                    },
+                    "label": {
+                      "description": "显示的文字，一行，1 到 40 个字符。",
+                      "type": "string",
+                      "pattern": "^(?![\\s\\S]*[\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029])[ \\u00a0\\u1680\\u2000-\\u200a\\u202f\\u205f\\u3000]*[^ \\u00a0\\u1680\\u2000-\\u200a\\u202f\\u205f\\u3000](?:[\\s\\S]{0,38}[^ \\u00a0\\u1680\\u2000-\\u200a\\u202f\\u205f\\u3000])?[ \\u00a0\\u1680\\u2000-\\u200a\\u202f\\u205f\\u3000]*$"
+                    }
+                  }
+                }
+              },
+              "default": {
+                "description": "默认值：options 里某一项的 value；不写是第一项。",
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "number"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "required": [
+              "min",
+              "max"
+            ],
+            "properties": {
+              "min": {
+                "description": "最小值，要小于 max。",
+                "type": "number"
+              },
+              "max": {
+                "description": "最大值。",
+                "type": "number"
+              },
+              "step": {
+                "description": "一格多大，大于 0；不写是 1。",
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "default": {
+                "description": "默认值，在 min 与 max 之间；不写是 min。",
+                "type": "number"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "text"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "maxLength": {
+                "description": "最多多少个字符，1 到 200 的整数；不写是 200。",
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 200
+              },
+              "default": {
+                "description": "默认值，一行文字，长度不超过 maxLength；不写是空的。",
+                "type": "string",
+                "maxLength": 200,
+                "pattern": "^(?![\\s\\S]*[\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029])[\\s\\S]*$"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "color": {
+      "description": "颜色：一个色值、一个名字，或一种运算。",
+      "anyOf": [
+        {
+          "description": "色值：#rgb 或 #rrggbb。",
+          "type": "string",
+          "pattern": "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+        },
+        {
+          "description": "transparent：全透明。accent：用户选的强调色。",
+          "enum": [
+            "transparent",
+            "accent"
+          ]
+        },
+        {
+          "description": "表里另一个颜色项此刻的值。",
+          "enum": [
+            "@surface.bg",
+            "@surface.border",
+            "@surface.divider",
+            "@surface.block",
+            "@surface.blockHover",
+            "@surface.raised",
+            "@surface.glazeHi",
+            "@surface.glazeLo",
+            "@surface.lip",
+            "@surface.lipInner",
+            "@surface.shadow",
+            "@surface.shadow2",
+            "@text.primary",
+            "@text.secondary",
+            "@accent.fill",
+            "@accent.onFill",
+            "@control.accent",
+            "@control.onAccent",
+            "@progress.color",
+            "@progress.track",
+            "@progress.plate",
+            "@progress.plateBorder",
+            "@progress.icon",
+            "@progress.panelColor",
+            "@progress.panelTrack",
+            "@reminder.color",
+            "@reminder.ring",
+            "@ball.face0",
+            "@ball.face1",
+            "@ball.face2",
+            "@ball.line",
+            "@ball.rim",
+            "@ball.faceLine",
+            "@ball.glyphColor",
+            "@ball.shadow",
+            "@icon.plateBg",
+            "@icon.plateHi",
+            "@icon.plateBorder",
+            "@icon.plateShadow",
+            "@icon.fg",
+            "@nav.bg",
+            "@nav.border"
+          ]
+        },
+        {
+          "description": "这份清单自己起名的中间色，在同一块或 all 里写 \"$名字\": 颜色。",
+          "type": "string",
+          "pattern": "^\\$"
+        },
+        {
+          "type": "object",
+          "description": "相混：[甲, 乙, 比例]，甲占「比例」，乙占其余；比例 0 到 1。",
+          "required": [
+            "mix"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "mix": {
+              "type": "array",
+              "items": [
+                {
+                  "$ref": "#/definitions/color"
+                },
+                {
+                  "$ref": "#/definitions/color"
+                },
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              ],
+              "minItems": 3,
+              "maxItems": 3,
+              "additionalItems": false
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "推到看得清：[色, 底, 门槛, 朝向]。把「色」朝「朝向」推，直到它与「底」的明暗对比不低于门槛（1 到 21）。朝向只能写 #000000 或 #ffffff。",
+          "required": [
+            "contrast"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "contrast": {
+              "type": "array",
+              "items": [
+                {
+                  "$ref": "#/definitions/color"
+                },
+                {
+                  "$ref": "#/definitions/color"
+                },
+                {
+                  "type": "number",
+                  "minimum": 1,
+                  "maximum": 21
+                },
+                {
+                  "type": "string",
+                  "pattern": "^#(?:000|000000|[fF]{3}|[fF]{6})$"
+                }
+              ],
+              "minItems": 4,
+              "maxItems": 4,
+              "additionalItems": false
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "挑字色：[看谁, 深字, 浅字, 分界]。「看谁」的明度高于分界（0 到 1）用深字，否则用浅字。",
+          "required": [
+            "pick"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "pick": {
+              "type": "array",
+              "items": [
+                {
+                  "$ref": "#/definitions/color"
+                },
+                {
+                  "$ref": "#/definitions/color"
+                },
+                {
+                  "$ref": "#/definitions/color"
+                },
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              ],
+              "minItems": 4,
+              "maxItems": 4,
+              "additionalItems": false
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "带透明度的固定颜色：[颜色, 0 到 1]。",
+          "required": [
+            "alpha"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "alpha": {
+              "type": "array",
+              "items": [
+                {
+                  "$ref": "#/definitions/color"
+                },
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              ],
+              "minItems": 2,
+              "maxItems": 2,
+              "additionalItems": false
+            }
+          }
+        }
+      ]
+    },
+    "fonts": {
+      "description": "系统里装着的字体名，至多 8 个；名字里只能有字母、数字、空格、点、横线。serif、sans-serif、monospace、system-ui 可以写。",
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "string",
+        "pattern": "^[\\p{L}\\p{N} ._-]{1,64}$"
+      }
+    },
+    "varBlock": {
+      "type": "object",
+      "properties": {
+        "font.ui": {
+          "description": "界面的字体",
+          "$ref": "#/definitions/fonts"
+        },
+        "font.number": {
+          "description": "数字的字体；空着就跟界面的字体",
+          "$ref": "#/definitions/fonts"
+        },
+        "shape.panelRadius": {
+          "description": "面板的圆角",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 24
+        },
+        "shape.radius": {
+          "description": "块、按钮、图标底盘的圆角",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 16
+        },
+        "shape.borderWidth": {
+          "description": "边线的粗细",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "shape.controls": {
+          "description": "开关、勾选框、小标签的边角：圆的，或方的",
+          "enum": [
+            "round",
+            "square"
+          ]
+        },
+        "surface.bg": {
+          "description": "底：面板、设置页、安卓各页",
+          "$ref": "#/definitions/color"
+        },
+        "surface.border": {
+          "description": "边线",
+          "$ref": "#/definitions/color"
+        },
+        "surface.divider": {
+          "description": "分隔线",
+          "$ref": "#/definitions/color"
+        },
+        "surface.block": {
+          "description": "块底",
+          "$ref": "#/definitions/color"
+        },
+        "surface.blockHover": {
+          "description": "鼠标悬停、按下时的底",
+          "$ref": "#/definitions/color"
+        },
+        "surface.raised": {
+          "description": "按钮、输入框、成组的块压在底上的那一层",
+          "$ref": "#/definitions/color"
+        },
+        "surface.glazeHi": {
+          "description": "盖在底上的一层：左上的亮",
+          "$ref": "#/definitions/color"
+        },
+        "surface.glazeLo": {
+          "description": "盖在底上的一层：往下的暗",
+          "$ref": "#/definitions/color"
+        },
+        "surface.lip": {
+          "description": "边框里面贴着的一道线",
+          "$ref": "#/definitions/color"
+        },
+        "surface.lipInner": {
+          "description": "页头下面、分区列右边、成组的块里面的一道线",
+          "$ref": "#/definitions/color"
+        },
+        "surface.shadow": {
+          "description": "面板的阴影：大的那一层",
+          "$ref": "#/definitions/color"
+        },
+        "surface.shadow2": {
+          "description": "面板的阴影：贴近的那一层",
+          "$ref": "#/definitions/color"
+        },
+        "text.primary": {
+          "description": "正文",
+          "$ref": "#/definitions/color"
+        },
+        "text.secondary": {
+          "description": "次要文字",
+          "$ref": "#/definitions/color"
+        },
+        "accent.fill": {
+          "description": "强调色的填色：钉住的图钉、拖放时的高亮",
+          "$ref": "#/definitions/color"
+        },
+        "accent.onFill": {
+          "description": "压在它上面的字",
+          "$ref": "#/definitions/color"
+        },
+        "control.accent": {
+          "description": "控件上的强调色：开关、主按钮、选中的分段、勾选框",
+          "$ref": "#/definitions/color"
+        },
+        "control.onAccent": {
+          "description": "压在它上面的字",
+          "$ref": "#/definitions/color"
+        },
+        "progress.color": {
+          "description": "悬浮球旁的进度",
+          "$ref": "#/definitions/color"
+        },
+        "progress.track": {
+          "description": "悬浮球旁的进度：轨道",
+          "$ref": "#/definitions/color"
+        },
+        "progress.plate": {
+          "description": "悬浮球旁的进度：底盘",
+          "$ref": "#/definitions/color"
+        },
+        "progress.plateBorder": {
+          "description": "悬浮球旁的进度：底盘的边",
+          "$ref": "#/definitions/color"
+        },
+        "progress.icon": {
+          "description": "悬浮球旁的进度：底盘上占位图标的颜色",
+          "$ref": "#/definitions/color"
+        },
+        "progress.panelColor": {
+          "description": "面板里的进度",
+          "$ref": "#/definitions/color"
+        },
+        "progress.panelTrack": {
+          "description": "面板里的进度：轨道",
+          "$ref": "#/definitions/color"
+        },
+        "reminder.color": {
+          "description": "提醒点",
+          "$ref": "#/definitions/color"
+        },
+        "reminder.ring": {
+          "description": "悬浮球上提醒点外面的一圈",
+          "$ref": "#/definitions/color"
+        },
+        "ball.style": {
+          "description": "球的画法：离环（球面外隔一道缝再套一圈线），或整面（球面一直到边，边上描线）",
+          "enum": [
+            "ring",
+            "solid"
+          ]
+        },
+        "ball.face0": {
+          "description": "球面：最亮的一档",
+          "$ref": "#/definitions/color"
+        },
+        "ball.face1": {
+          "description": "球面：中间的一档",
+          "$ref": "#/definitions/color"
+        },
+        "ball.face2": {
+          "description": "球面：最暗的一档",
+          "$ref": "#/definitions/color"
+        },
+        "ball.line": {
+          "description": "球自己的那一圈线",
+          "$ref": "#/definitions/color"
+        },
+        "ball.lineWidth": {
+          "description": "那一圈线的粗细；0 就是不画",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "ball.rim": {
+          "description": "最外面的一圈描边",
+          "$ref": "#/definitions/color"
+        },
+        "ball.rimWidth": {
+          "description": "最外面那圈的粗细；0 就是不画",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "ball.faceLine": {
+          "description": "离环画法里球面边上的一道淡线；整面画法用不上",
+          "$ref": "#/definitions/color"
+        },
+        "ball.glyph": {
+          "description": "球上的字形：带点的 U，或不画",
+          "enum": [
+            "mark",
+            "none"
+          ]
+        },
+        "ball.glyphColor": {
+          "description": "字形的颜色",
+          "$ref": "#/definitions/color"
+        },
+        "ball.glyphWeight": {
+          "description": "字形笔画的粗细",
+          "type": "number",
+          "minimum": 2,
+          "maximum": 6
+        },
+        "ball.shadow": {
+          "description": "球的投影的颜色",
+          "$ref": "#/definitions/color"
+        },
+        "icon.plate": {
+          "description": "图标底盘的画法：方块（底填透明就是线框），或带高光的圆片",
+          "enum": [
+            "tile",
+            "disc"
+          ]
+        },
+        "icon.plateBg": {
+          "description": "图标底盘的底",
+          "$ref": "#/definitions/color"
+        },
+        "icon.plateHi": {
+          "description": "圆片画法里左上的亮；别的画法用不上",
+          "$ref": "#/definitions/color"
+        },
+        "icon.plateBorder": {
+          "description": "图标底盘的边",
+          "$ref": "#/definitions/color"
+        },
+        "icon.plateShadow": {
+          "description": "图标底盘下面的一点投影",
+          "$ref": "#/definitions/color"
+        },
+        "icon.fg": {
+          "description": "没带图标的附加内容，由宿主画的占位图标的颜色",
+          "$ref": "#/definitions/color"
+        },
+        "nav.bg": {
+          "description": "设置页分区列的底",
+          "$ref": "#/definitions/color"
+        },
+        "nav.border": {
+          "description": "设置页分区列右边的线",
+          "$ref": "#/definitions/color"
+        },
+        "nav.selected": {
+          "description": "选中的分区：填底加侧条，或描框",
+          "enum": [
+            "fill",
+            "outline"
+          ]
+        }
+      },
+      "patternProperties": {
+        "^\\$": {
+          "$ref": "#/definitions/color"
+        }
+      }
+    }
+  }
+}

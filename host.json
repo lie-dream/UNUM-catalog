@@ -1,0 +1,15 @@
+{
+  "formatVersion": 1,
+  "latest": {
+    "version": "0.1.0",
+    "publishedAt": "2026-12-20",
+    "releaseUrl": "https://github.com/lie-dream/unum-catalog/releases",
+    "notes": [
+      "首个 v0.1 预览版本"
+    ],
+    "platforms": [
+      "windows",
+      "android"
+    ]
+  }
+}

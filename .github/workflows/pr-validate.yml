@@ -1,0 +1,56 @@
+name: PR 自动校验
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  validate-pr:
+    name: validate-pr
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出 base 分支（受信任的脚本、规则与基线数据）
+        uses: actions/checkout@v4
+        with:
+          path: _base
+          ref: ${{ github.event.pull_request.base.sha }}
+          fetch-depth: 0
+
+      - name: 检出 PR head 分支（仅作纯数据读取，不执行其中脚本）
+        uses: actions/checkout@v4
+        with:
+          path: _head
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 1
+
+      - name: 安装 Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: 提取 PR 改动文件清单（name-status）
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          git -C _base fetch --no-tags origin "refs/pull/${PR_NUMBER}/head:refs/remotes/origin/pr-head"
+          git -C _base -c core.quotepath=false diff --name-status "$BASE_SHA" "refs/remotes/origin/pr-head" > "$RUNNER_TEMP/changed.txt"
+
+      - name: 使用 base 分支受信任脚本校验 PR 数据
+        shell: bash
+        env:
+          PR_LOGIN: ${{ github.event.pull_request.user.login }}
+          PR_USER_ID: ${{ github.event.pull_request.user.id }}
+        run: |
+          node _base/scripts/validate-pr.mjs \
+            --repo-root _head \
+            --base-root _base \
+            --schemas-dir _base/schemas \
+            --name-status-file "$RUNNER_TEMP/changed.txt" \
+            --pr-login "$PR_LOGIN" \
+            --pr-user-id "$PR_USER_ID"

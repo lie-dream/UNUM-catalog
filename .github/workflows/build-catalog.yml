@@ -1,0 +1,47 @@
+name: 汇总生成目录 catalog.json
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "entries/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-catalog-main
+  cancel-in-progress: false
+
+jobs:
+  build-catalog:
+    name: build-catalog
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出 main 分支
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: 安装 Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: 确定性汇总生成 catalog.json
+        run: node scripts/build-catalog.mjs --repo-root . --out catalog.json
+
+      - name: 若 catalog.json 有变更则提交回 main
+        shell: bash
+        run: |
+          if git diff --quiet catalog.json; then
+            echo "catalog.json 无变更，跳过提交。"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add catalog.json
+          git commit -m "chore(catalog): rebuild catalog.json [skip ci]"
+          git push origin HEAD:main

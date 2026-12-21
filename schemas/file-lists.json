@@ -1,0 +1,86 @@
+{
+  "blockedHeads": [
+    {
+      "hex": "4d5a",
+      "name": "MZ"
+    },
+    {
+      "hex": "7f454c46",
+      "name": "ELF"
+    }
+  ],
+  "description": "UNUM 的两份文件名单，由 crates/unum-core 的 addon::filelist 导出，不要手改。主题：除 theme.allowedFiles 之外，文件的扩展名必须在 theme.allowedExtensions 里，或者整个文件名在 theme.allowedNames 里。内容包：文件的扩展名不能在 pack.blockedExtensions 里。扩展名是文件名最后一个点后面的部分，不分大小写。两类都另看文件开头的字节：以 blockedHeads 里任何一项开头的算程序，不管叫什么名字。ignored 里的不查：名字以点开头的文件与文件夹，以及 ignored.names 里的文件名（不分大小写）。子文件夹里的文件同样查。",
+  "ignored": {
+    "dotPrefixed": true,
+    "names": [
+      "Thumbs.db",
+      "desktop.ini"
+    ]
+  },
+  "pack": {
+    "blockedExtensions": [
+      "exe",
+      "dll",
+      "com",
+      "scr",
+      "sys",
+      "msi",
+      "msix",
+      "cpl",
+      "ocx",
+      "bat",
+      "cmd",
+      "ps1",
+      "psm1",
+      "vbs",
+      "vbe",
+      "jse",
+      "wsf",
+      "wsh",
+      "hta",
+      "lnk",
+      "reg",
+      "pif",
+      "apk",
+      "aab",
+      "dex",
+      "jar",
+      "so",
+      "html",
+      "htm",
+      "xhtml",
+      "js",
+      "mjs",
+      "cjs",
+      "wasm",
+      "sh",
+      "py",
+      "rb",
+      "pl",
+      "php",
+      "dmg",
+      "pkg",
+      "deb",
+      "rpm",
+      "dylib"
+    ]
+  },
+  "theme": {
+    "allowedExtensions": [
+      "png",
+      "jpg",
+      "jpeg",
+      "webp",
+      "svg",
+      "md",
+      "txt"
+    ],
+    "allowedFiles": [
+      "unum.json"
+    ],
+    "allowedNames": [
+      "LICENSE"
+    ]
+  },
+  "version": 1
+}

@@ -1,0 +1,30 @@
+name: 存量主题与内容包只读巡检
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "schemas/file-lists.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit-existing:
+    name: audit-existing
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出 main 分支
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: 安装 Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: 巡检未整项撤下的 theme 与 pack（只读，不合格仅标红不删改条目）
+        run: node scripts/audit-existing.mjs --repo-root . --schemas-dir schemas
