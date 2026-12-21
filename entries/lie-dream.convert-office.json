@@ -1,0 +1,26 @@
+{
+  "formatVersion": 1,
+  "id": "lie-dream.convert-office",
+  "githubUserId": 112708414,
+  "name": "办公文档转换",
+  "type": "pack",
+  "author": "lie-dream",
+  "description": "通过本机已安装的 LibreOffice 转换文档、表格与演示文稿。",
+  "platforms": [
+    "windows"
+  ],
+  "minHost": "0.1.0",
+  "permissions": [],
+  "extension": "lie-dream.convert",
+  "version": "0.1.0",
+  "releaseNotes": "初始版本：支持 LibreOffice 常见办公文档格式互转。",
+  "download": {
+    "kind": "repo",
+    "url": "packages/lie-dream.convert-office/lie-dream.convert-office-0.1.0.unum"
+  },
+  "sha256": "2476eba2ea14ce79df8a043eac8bc0a981e14996dec12a0c5dda72c9555ca91a",
+  "packageBytes": 850,
+  "unpackedBytes": 1556,
+  "updatedAt": "2026-12-21T00:00:00Z",
+  "withdrawn": null
+}

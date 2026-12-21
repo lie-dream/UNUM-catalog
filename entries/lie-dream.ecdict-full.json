@@ -1,0 +1,27 @@
+{
+  "formatVersion": 1,
+  "id": "lie-dream.ecdict-full",
+  "githubUserId": 112708414,
+  "name": "完整英汉词库",
+  "type": "pack",
+  "author": "lie-dream",
+  "description": "基于 ECDICT 全量 770,611 条英文词条的离线英汉双解词库（MIT 协议）。",
+  "platforms": [
+    "windows",
+    "android"
+  ],
+  "minHost": "0.1.0",
+  "permissions": [],
+  "extension": "unum.dictionary",
+  "version": "0.1.0",
+  "releaseNotes": "初始版本：ECDICT 全量 770,611 词条离线英汉双解词库（MIT 协议）。",
+  "download": {
+    "kind": "release",
+    "url": "https://github.com/lie-dream/unum-catalog/releases/download/packages-v0.1.0/lie-dream.ecdict-full-0.1.0.unum"
+  },
+  "sha256": "72c7004bed4c18a0cdf761cab7b4d7d42b82b75f176a06045a0fd2051376f069",
+  "packageBytes": 25317630,
+  "unpackedBytes": 35203444,
+  "updatedAt": "2026-12-21T00:00:00Z",
+  "withdrawn": null
+}
