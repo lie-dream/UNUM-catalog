@@ -1,0 +1,26 @@
+{
+  "formatVersion": 1,
+  "id": "lie-dream.convert-media",
+  "githubUserId": 112708414,
+  "name": "音视频转换",
+  "type": "pack",
+  "author": "lie-dream",
+  "description": "通过本机已安装的 FFmpeg 转换常见音频与视频格式。",
+  "platforms": [
+    "windows"
+  ],
+  "minHost": "0.1.0",
+  "permissions": [],
+  "extension": "lie-dream.convert",
+  "version": "0.1.0",
+  "releaseNotes": "初始版本：支持 FFmpeg 常见音视频格式互转。",
+  "download": {
+    "kind": "repo",
+    "url": "packages/lie-dream.convert-media/lie-dream.convert-media-0.1.0.unum"
+  },
+  "sha256": "f6a3f0a05c5db0beed036dcf749a9e5fa53c9de2c790187277770824de7ee204",
+  "packageBytes": 891,
+  "unpackedBytes": 1884,
+  "updatedAt": "2026-12-21T00:00:00Z",
+  "withdrawn": null
+}

@@ -1,0 +1,26 @@
+{
+  "formatVersion": 1,
+  "id": "lie-dream.convert-ebook",
+  "githubUserId": 112708414,
+  "name": "电子书转换",
+  "type": "pack",
+  "author": "lie-dream",
+  "description": "通过本机已安装的 Calibre 互转 EPUB、MOBI、AZW3 与 PDF 等电子书格式。",
+  "platforms": [
+    "windows"
+  ],
+  "minHost": "0.1.0",
+  "permissions": [],
+  "extension": "lie-dream.convert",
+  "version": "0.1.0",
+  "releaseNotes": "初始版本：支持 Calibre 常见电子书格式互转。",
+  "download": {
+    "kind": "repo",
+    "url": "packages/lie-dream.convert-ebook/lie-dream.convert-ebook-0.1.0.unum"
+  },
+  "sha256": "337dc8cce637ba7628ded243e0fd37e85e09b4d93c17c7fc22c785223081c377",
+  "packageBytes": 867,
+  "unpackedBytes": 1348,
+  "updatedAt": "2026-12-21T00:00:00Z",
+  "withdrawn": null
+}

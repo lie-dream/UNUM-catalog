@@ -1,0 +1,33 @@
+{
+  "formatVersion": 1,
+  "id": "lie-dream.convert",
+  "githubUserId": 112708414,
+  "name": "转格式",
+  "type": "extension",
+  "author": "lie-dream",
+  "description": "将文件转换为其他格式：内置图片互转，并通过转换器调用本机已安装的外部程序。",
+  "platforms": [
+    "windows",
+    "android"
+  ],
+  "minHost": "0.1.0",
+  "permissions": [
+    "files.beside",
+    "files.downloads",
+    "run:soffice",
+    "run:ebook-convert",
+    "run:pandoc",
+    "run:ffmpeg"
+  ],
+  "version": "0.1.0",
+  "releaseNotes": "初始版本：支持内置图片互转与四类外部程序转换器。",
+  "download": {
+    "kind": "release",
+    "url": "https://github.com/lie-dream/unum-catalog/releases/download/packages-v0.1.0/lie-dream.convert-0.1.0.unum"
+  },
+  "sha256": "c393aa8ecdcdc118077cb692eb05f1ddbe101777e9c85c72991799bd4460fa6c",
+  "packageBytes": 41729,
+  "unpackedBytes": 148347,
+  "updatedAt": "2026-12-21T00:00:00Z",
+  "withdrawn": null
+}
