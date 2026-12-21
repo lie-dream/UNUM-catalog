@@ -1,0 +1,26 @@
+{
+  "formatVersion": 1,
+  "id": "lie-dream.demo-bare",
+  "githubUserId": 112708414,
+  "name": "未声明权限的演示",
+  "type": "extension",
+  "author": "lie-dream",
+  "description": "不声明任何权限与状态，演示被宿主拒绝时的错误与提示条。",
+  "platforms": [
+    "windows",
+    "android"
+  ],
+  "minHost": "0.1.0",
+  "permissions": [],
+  "version": "0.1.0",
+  "releaseNotes": "验收测试初始版本（零权限）。",
+  "download": {
+    "kind": "release",
+    "url": "https://github.com/lie-dream/unum-catalog/releases/download/packages-v0.1.0/lie-dream.demo-bare-0.1.0.unum"
+  },
+  "sha256": "5dca72ea0be511aca133e8d2633274e79e388bec8e631fefe9dc2af7ddbb316f",
+  "packageBytes": 2073,
+  "unpackedBytes": 3037,
+  "updatedAt": "2026-12-21T03:00:00Z",
+  "withdrawn": null
+}
