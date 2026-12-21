@@ -1,6 +1,6 @@
 {
   "formatVersion": 1,
-  "generatedAt": "2026-12-21T03:45:00Z",
+  "generatedAt": "2026-12-21T04:45:00Z",
   "entries": [
     {
       "id": "lie-dream.convert",
@@ -151,8 +151,12 @@
       "sha256": "d169c5c267c6e3fb1c815a1eef844a57b91b57f0cb0a51fe3c175a24749dd23e",
       "packageBytes": 2100,
       "unpackedBytes": 3094,
-      "updatedAt": "2026-12-21T03:45:00Z",
-      "withdrawn": null
+      "updatedAt": "2026-12-21T04:45:00Z",
+      "withdrawn": {
+        "versions": {
+          "0.2.0": "验收测试：模拟 0.2.0 版本因安全问题被目录撤下。"
+        }
+      }
     },
     {
       "id": "lie-dream.ecdict-full",
