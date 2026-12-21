@@ -1,0 +1,26 @@
+{
+  "formatVersion": 1,
+  "id": "unum.fake-test",
+  "githubUserId": 112708414,
+  "name": "Fake Test",
+  "type": "pack",
+  "author": "lie-dream",
+  "description": "Intentional invalid PR for CI red-light check",
+  "platforms": [
+    "windows"
+  ],
+  "minHost": "0.1.0",
+  "permissions": [],
+  "extension": "lie-dream.convert",
+  "version": "0.1.0",
+  "releaseNotes": "test",
+  "download": {
+    "kind": "repo",
+    "url": "packages/unum.fake-test/unum.fake-test-0.1.0.unum"
+  },
+  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "packageBytes": 100,
+  "unpackedBytes": 100,
+  "updatedAt": "2026-12-21T00:00:00Z",
+  "withdrawn": null
+}
