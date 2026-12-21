@@ -1,5 +1,158 @@
 {
   "formatVersion": 1,
-  "generatedAt": "1970-01-01T00:00:00Z",
-  "entries": []
+  "generatedAt": "2026-12-21T00:00:00Z",
+  "entries": [
+    {
+      "id": "lie-dream.convert",
+      "name": "转格式",
+      "type": "extension",
+      "author": "lie-dream",
+      "description": "将文件转换为其他格式：内置图片互转，并通过转换器调用本机已安装的外部程序。",
+      "platforms": [
+        "windows",
+        "android"
+      ],
+      "minHost": "0.1.0",
+      "permissions": [
+        "files.beside",
+        "files.downloads",
+        "run:soffice",
+        "run:ebook-convert",
+        "run:pandoc",
+        "run:ffmpeg"
+      ],
+      "version": "0.1.0",
+      "releaseNotes": "初始版本：支持内置图片互转与四类外部程序转换器。",
+      "download": {
+        "kind": "release",
+        "url": "https://github.com/lie-dream/unum-catalog/releases/download/packages-v0.1.0/lie-dream.convert-0.1.0.unum"
+      },
+      "sha256": "c393aa8ecdcdc118077cb692eb05f1ddbe101777e9c85c72991799bd4460fa6c",
+      "packageBytes": 41729,
+      "unpackedBytes": 148347,
+      "updatedAt": "2026-12-21T00:00:00Z",
+      "withdrawn": null
+    },
+    {
+      "id": "lie-dream.convert-doc",
+      "name": "排版文档转换",
+      "type": "pack",
+      "author": "lie-dream",
+      "description": "通过本机已安装的 Pandoc 转换 Markdown、HTML、DOCX、RST 与 EPUB 等文档。",
+      "platforms": [
+        "windows"
+      ],
+      "minHost": "0.1.0",
+      "permissions": [],
+      "extension": "lie-dream.convert",
+      "version": "0.1.0",
+      "releaseNotes": "初始版本：支持 Pandoc 常见排版文档互转。",
+      "download": {
+        "kind": "repo",
+        "url": "packages/lie-dream.convert-doc/lie-dream.convert-doc-0.1.0.unum"
+      },
+      "sha256": "e77823b26faee6a150c387d334445062f12dc351cfea9ce7100a2d9efa5765f1",
+      "packageBytes": 859,
+      "unpackedBytes": 1527,
+      "updatedAt": "2026-12-21T00:00:00Z",
+      "withdrawn": null
+    },
+    {
+      "id": "lie-dream.convert-ebook",
+      "name": "电子书转换",
+      "type": "pack",
+      "author": "lie-dream",
+      "description": "通过本机已安装的 Calibre 互转 EPUB、MOBI、AZW3 与 PDF 等电子书格式。",
+      "platforms": [
+        "windows"
+      ],
+      "minHost": "0.1.0",
+      "permissions": [],
+      "extension": "lie-dream.convert",
+      "version": "0.1.0",
+      "releaseNotes": "初始版本：支持 Calibre 常见电子书格式互转。",
+      "download": {
+        "kind": "repo",
+        "url": "packages/lie-dream.convert-ebook/lie-dream.convert-ebook-0.1.0.unum"
+      },
+      "sha256": "337dc8cce637ba7628ded243e0fd37e85e09b4d93c17c7fc22c785223081c377",
+      "packageBytes": 867,
+      "unpackedBytes": 1348,
+      "updatedAt": "2026-12-21T00:00:00Z",
+      "withdrawn": null
+    },
+    {
+      "id": "lie-dream.convert-media",
+      "name": "音视频转换",
+      "type": "pack",
+      "author": "lie-dream",
+      "description": "通过本机已安装的 FFmpeg 转换常见音频与视频格式。",
+      "platforms": [
+        "windows"
+      ],
+      "minHost": "0.1.0",
+      "permissions": [],
+      "extension": "lie-dream.convert",
+      "version": "0.1.0",
+      "releaseNotes": "初始版本：支持 FFmpeg 常见音视频格式互转。",
+      "download": {
+        "kind": "repo",
+        "url": "packages/lie-dream.convert-media/lie-dream.convert-media-0.1.0.unum"
+      },
+      "sha256": "f6a3f0a05c5db0beed036dcf749a9e5fa53c9de2c790187277770824de7ee204",
+      "packageBytes": 891,
+      "unpackedBytes": 1884,
+      "updatedAt": "2026-12-21T00:00:00Z",
+      "withdrawn": null
+    },
+    {
+      "id": "lie-dream.convert-office",
+      "name": "办公文档转换",
+      "type": "pack",
+      "author": "lie-dream",
+      "description": "通过本机已安装的 LibreOffice 转换文档、表格与演示文稿。",
+      "platforms": [
+        "windows"
+      ],
+      "minHost": "0.1.0",
+      "permissions": [],
+      "extension": "lie-dream.convert",
+      "version": "0.1.0",
+      "releaseNotes": "初始版本：支持 LibreOffice 常见办公文档格式互转。",
+      "download": {
+        "kind": "repo",
+        "url": "packages/lie-dream.convert-office/lie-dream.convert-office-0.1.0.unum"
+      },
+      "sha256": "2476eba2ea14ce79df8a043eac8bc0a981e14996dec12a0c5dda72c9555ca91a",
+      "packageBytes": 850,
+      "unpackedBytes": 1556,
+      "updatedAt": "2026-12-21T00:00:00Z",
+      "withdrawn": null
+    },
+    {
+      "id": "lie-dream.ecdict-full",
+      "name": "完整英汉词库",
+      "type": "pack",
+      "author": "lie-dream",
+      "description": "基于 ECDICT 全量 770,611 条英文词条的离线英汉双解词库（MIT 协议）。",
+      "platforms": [
+        "windows",
+        "android"
+      ],
+      "minHost": "0.1.0",
+      "permissions": [],
+      "extension": "unum.dictionary",
+      "version": "0.1.0",
+      "releaseNotes": "初始版本：ECDICT 全量 770,611 词条离线英汉双解词库（MIT 协议）。",
+      "download": {
+        "kind": "release",
+        "url": "https://github.com/lie-dream/unum-catalog/releases/download/packages-v0.1.0/lie-dream.ecdict-full-0.1.0.unum"
+      },
+      "sha256": "72c7004bed4c18a0cdf761cab7b4d7d42b82b75f176a06045a0fd2051376f069",
+      "packageBytes": 25317630,
+      "unpackedBytes": 35203444,
+      "updatedAt": "2026-12-21T00:00:00Z",
+      "withdrawn": null
+    }
+  ]
 }
