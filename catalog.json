@@ -1,6 +1,6 @@
 {
   "formatVersion": 1,
-  "generatedAt": "2026-12-21T03:00:00Z",
+  "generatedAt": "2026-12-21T03:45:00Z",
   "entries": [
     {
       "id": "lie-dream.convert",
@@ -139,17 +139,19 @@
         "windows",
         "android"
       ],
-      "permissions": [],
-      "version": "0.1.0",
-      "releaseNotes": "验收测试初始版本（零权限）。",
+      "permissions": [
+        "clipboard.read"
+      ],
+      "version": "0.2.0",
+      "releaseNotes": "验收测试更新版本：新增读取剪贴板权限。",
       "download": {
         "kind": "release",
-        "url": "https://github.com/lie-dream/unum-catalog/releases/download/packages-v0.1.0/lie-dream.demo-bare-0.1.0.unum"
+        "url": "https://github.com/lie-dream/unum-catalog/releases/download/packages-v0.1.0/lie-dream.demo-bare-0.2.0.unum"
       },
-      "sha256": "5dca72ea0be511aca133e8d2633274e79e388bec8e631fefe9dc2af7ddbb316f",
-      "packageBytes": 2073,
-      "unpackedBytes": 3037,
-      "updatedAt": "2026-12-21T03:00:00Z",
+      "sha256": "d169c5c267c6e3fb1c815a1eef844a57b91b57f0cb0a51fe3c175a24749dd23e",
+      "packageBytes": 2100,
+      "unpackedBytes": 3094,
+      "updatedAt": "2026-12-21T03:45:00Z",
       "withdrawn": null
     },
     {
