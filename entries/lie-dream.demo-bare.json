@@ -10,7 +10,6 @@
     "windows",
     "android"
   ],
-  "minHost": "0.1.0",
   "permissions": [],
   "version": "0.1.0",
   "releaseNotes": "验收测试初始版本（零权限）。",
