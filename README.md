@@ -1,13 +1,13 @@
-# UNUM 附加内容目录（unum-catalog）
+# UNUM 附加内容目录（UNUM-catalog）
 
-本仓库是 [UNUM](https://github.com/lie-dream/unum) 的公开附加内容目录，同时提供宿主的最新稳定版本信息。
+本仓库是 [UNUM](https://github.com/lie-dream/UNUM) 的公开附加内容目录，同时提供宿主的最新稳定版本信息。
 
 ## 更新源地址
 
 UNUM 宿主默认读取本仓库 `main` 分支的以下两份静态文件：
 
-- 宿主版本信息：`https://raw.githubusercontent.com/lie-dream/unum-catalog/main/host.json`
-- 汇总目录清单：`https://raw.githubusercontent.com/lie-dream/unum-catalog/main/catalog.json`
+- 宿主版本信息：`https://raw.githubusercontent.com/lie-dream/UNUM-catalog/main/host.json`
+- 汇总目录清单：`https://raw.githubusercontent.com/lie-dream/UNUM-catalog/main/catalog.json`
 
 宿主联网时只向更新源及其允许的下载地址发请求，不上传任何用户数据，请求不带设备标识，已装附加内容与搜索词只在本地比对。用户可以在设置页随时关闭联网检查；关闭后宿主完全不联网。
 

@@ -2,10 +2,12 @@
   "formatVersion": 1,
   "latest": {
     "version": "0.1.0",
-    "publishedAt": "2026-12-21",
-    "releaseUrl": "https://github.com/lie-dream/unum-catalog/releases",
+    "publishedAt": "2026-12-22",
+    "releaseUrl": "https://github.com/lie-dream/UNUM/releases/tag/v0.1.0",
     "notes": [
-      "首个 v0.1 预览版本"
+      "UNUM v0.1.0 首个正式版本（Windows x64 与 Android arm64-v8a）。",
+      "自带 3 个扩展（词典、末影剪贴板、传文件）、精简英汉词库与 3 套主题（素白、墨线、青瓷）。",
+      "支持局域网免账号端到端加密设备互联、扩展沙箱权限隔离与附加内容库按需安装。"
     ],
     "platforms": [
       "windows",

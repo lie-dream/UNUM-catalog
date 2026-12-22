@@ -23,7 +23,7 @@
   "releaseNotes": "初始版本：支持内置图片互转与四类外部程序转换器。",
   "download": {
     "kind": "release",
-    "url": "https://github.com/lie-dream/unum-catalog/releases/download/packages-v0.1.0/lie-dream.convert-0.1.0.unum"
+    "url": "https://github.com/lie-dream/UNUM-catalog/releases/download/packages-v0.1.0/lie-dream.convert-0.1.0.unum"
   },
   "sha256": "c393aa8ecdcdc118077cb692eb05f1ddbe101777e9c85c72991799bd4460fa6c",
   "packageBytes": 41729,
